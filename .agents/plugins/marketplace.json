@@ -1,0 +1,12 @@
+{
+  "name": "legevio",
+  "interface": { "displayName": "Legevio" },
+  "plugins": [
+    {
+      "name": "legevio",
+      "source": { "source": "local", "path": "./legevio" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

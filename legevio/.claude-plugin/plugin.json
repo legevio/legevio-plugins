@@ -1,0 +1,19 @@
+{
+  "name": "legevio",
+  "version": "0.1.0",
+  "description": "Work in Legevio from Claude Code: take a task, hand in a result for review, plan the board and catch up on a project.",
+  "author": {
+    "name": "Legevio",
+    "url": "https://legevio.com"
+  },
+  "homepage": "https://docs.legevio.com",
+  "license": "MIT",
+  "keywords": [
+    "legevio",
+    "tasks",
+    "project memory",
+    "review"
+  ],
+  "icon": "./assets/icon.png",
+  "privacyPolicyUrl": "https://legevio.com/legal/privacy"
+}

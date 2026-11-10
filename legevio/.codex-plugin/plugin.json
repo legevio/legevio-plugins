@@ -1,0 +1,33 @@
+{
+  "name": "legevio",
+  "version": "0.1.0",
+  "description": "Work in Legevio from Codex: take a task, hand in a result for review, plan the board and catch up on a project.",
+  "author": {
+    "name": "Legevio",
+    "url": "https://legevio.com"
+  },
+  "homepage": "https://docs.legevio.com",
+  "license": "MIT",
+  "keywords": [
+    "legevio",
+    "tasks",
+    "project memory",
+    "review"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Legevio",
+    "shortDescription": "Take Legevio tasks and hand results in for review.",
+    "longDescription": "Read a Legevio project's state, tasks and accepted Project Memory, do the work, and hand the result in for a person to review.",
+    "developerName": "Legevio",
+    "category": "Productivity",
+    "websiteURL": "https://legevio.com",
+    "privacyPolicyURL": "https://legevio.com/legal/privacy",
+    "termsOfServiceURL": "https://legevio.com/legal/terms",
+    "defaultPrompt": [
+      "Catch me up on my Legevio project and take the next task"
+    ],
+    "logo": "./assets/icon.png"
+  }
+}

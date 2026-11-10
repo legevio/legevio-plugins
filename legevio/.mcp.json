@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "legevio": {
+      "type": "http",
+      "url": "https://api.legevio.com/api/mcp"
+    }
+  }
+}

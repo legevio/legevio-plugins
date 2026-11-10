@@ -1,0 +1,15 @@
+{
+  "name": "legevio",
+  "owner": {
+    "name": "Legevio",
+    "url": "https://legevio.com"
+  },
+  "plugins": [
+    {
+      "name": "legevio",
+      "source": "./legevio",
+      "description": "Work in Legevio: take a task, hand in a result for review, plan the board and catch up on a project."
+    }
+  ],
+  "description": "Legevio plugins for AI coding agents."
+}
