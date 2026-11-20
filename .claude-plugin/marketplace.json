@@ -8,7 +8,7 @@
     {
       "name": "legevio",
       "source": "./legevio",
-      "description": "Work in Legevio: take a task, hand in a result for review, plan the board and catch up on a project."
+      "description": "Work in Legevio: take a task, hand in a result for review, plan the board, catch up on a project, map an existing codebase, plan its improvements and bring in a Jira issue."
     }
   ],
   "description": "Legevio plugins for AI coding agents."
