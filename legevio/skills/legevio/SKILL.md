@@ -22,7 +22,7 @@ The tools describe their own parameters. This skill covers when to use which, an
    - the `revision` and `contextReceiptId` from the `get_task` read you worked from;
    - the project document it belongs in and, when one fits, a collection from `list_projects`.
    The task moves to Review and the result waits in the Inbox.
-5. **Before you stop, update the state page with `update_project_state`**, using the revision you read. Merge your lines into what is there. Never drop other people's lines.
+5. **Before you stop, update the state page with `update_project_state`**, using the revision you read. Merge your lines into what is there. Never drop other people's lines: the reply lists `droppedLines`, so put back any you did not mean to remove. Keep the page to what is true now. Finished work is not listed there: it is in the tasks and the activity log. `chars` in the read and in the reply says how much room is left.
 
 ## What is in Legevio and what you use it for
 

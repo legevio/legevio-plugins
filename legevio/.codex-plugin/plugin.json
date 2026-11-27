@@ -1,6 +1,6 @@
 {
   "name": "legevio",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Work in Legevio from Codex: take a task, hand in a result for review, plan the board, catch up on a project, map an existing codebase, plan its improvements and bring in a Jira issue.",
   "author": {
     "name": "Legevio",

@@ -42,7 +42,7 @@ If the response says the task stayed where it was (for example because its revis
 
 ## 5. Close out
 
-- Update the state page with `update_project_state`: what moved, what is next, and what waits for the owner.
+- Update the state page with `update_project_state`: where things stand now, what is next, and what waits for the owner. Do not list finished work there.
 - Tell the person in two or three lines: what you handed in, that it now waits for their review in **Inbox → Drafts**, and anything open.
 
 ## If you cannot finish
