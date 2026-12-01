@@ -10,6 +10,7 @@ argument-hint: "[the goal to plan]"
 
 - `get_project_state`: the current plan, what is next, and the working rules.
 - `get_project_memory` with `includeContent: false`: the accepted decisions the plan must respect. Read in full only the records you rely on.
+- An accepted specification, if the project has one (a record titled "Specification: …" or the same in the project's language, filed under Overview and written with the `spec` skill): read it in full and plan from it. A specification that is handed in and not accepted yet is not a basis: say so, and ask the person to review it first.
 - `list_tasks`, filtered by status or with `q`, so you do not duplicate existing tasks.
 - `list_team`: the roles that will do the work.
 
@@ -18,7 +19,7 @@ argument-hint: "[the goal to plan]"
 Each task should do one thing a reviewer can check:
 
 - **Title:** a short verb phrase.
-- **Brief:** what to do, what done looks like, and what is out of scope.
+- **Brief:** what to do, what done looks like, and what is out of scope. A task planned from the specification names the scenario it serves and carries that scenario's "Done when" as what done looks like. What the specification puts out of scope gets no task.
 - **Role:** one of the project's roles from `list_team`. A task for AI names an AI role.
 - **Order:**
   - big pieces become a parent with subtasks;

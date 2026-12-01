@@ -58,6 +58,7 @@ Check an area only as far as the repository gives evidence. An area you could no
 | Tests | Modules that change often and have no tests. Tests CI does not run. Skipped tests. Is there a way to run one test. |
 | Security hygiene | Open dependency alerts the code host already has, as a count by severity. Is a dependency updater configured, and a secret scanner. The package manager's audit, if allowed. Secret-looking files tracked in git, by name. |
 | Structure | From "Risks and gaps": drift between a rule and the code, `ASPIRATIONAL` rules, dead code, modules over the size the team can hold, modules that depend on each other in a circle. |
+| Specification | Only when Project Memory holds an accepted specification (the `spec` skill). Scenarios it marks `WANTED`, or promises, that the code does not do yet. "Done when" checks that no test covers. Code that does what the specification puts out of scope. |
 | Team and board | Step 4. |
 
 ## 3. Rank, and write the plan

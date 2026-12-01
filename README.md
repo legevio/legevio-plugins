@@ -28,11 +28,15 @@ codex plugin add legevio@legevio
 
 ```
 legevio/
-  .mcp.json            the Legevio MCP server
-  skills/legevio/      how Legevio works; the base the others build on
-  skills/task/         take one task to a hand-in
-  skills/plan/         turn a goal into tasks and roles
-  skills/catch-up/     what moved, what waits for the person, what is next
+  .mcp.json                the Legevio MCP server
+  skills/legevio/          how Legevio works; the base the others build on
+  skills/task/             take one task to a hand-in
+  skills/spec/             write the project's specification before planning
+  skills/plan/             turn a goal or the specification into tasks and roles
+  skills/catch-up/         what moved, what waits for the person, what is next
+  skills/map-project/      map an existing codebase into Project Memory
+  skills/improve-project/  compare the code with its map and plan improvements
+  skills/jira/             bring a Jira issue in as a task
 ```
 
 Guides: [docs.legevio.com](https://docs.legevio.com/start/connect-your-ai/)
