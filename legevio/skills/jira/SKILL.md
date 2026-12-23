@@ -36,7 +36,7 @@ Read what the work needs: summary, description, acceptance criteria, type, prior
 
 ## 2. Find its task in Legevio
 
-1. Find the project with `list_projects`. If several could be meant, ask once. Read `get_project_state`.
+1. Resolve the project and workspace as in `legevio`. Read `get_project_state` without filters for working rules once per project each session. Read it again if `stateUpdatedAt` differs from the full page’s `updatedAt`.
 2. `list_tasks` with `q` set to the issue key and `fields: ["number", "title", "status"]`. The issue's task is the one whose title starts with exactly this key: `WEB-1` is not `WEB-12`.
 3. **It exists:** work with that task. If the issue changed since it was brought in, read the task, update its brief with `update_task`, and say what changed.
 4. **It does not exist:** create it.

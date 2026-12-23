@@ -22,14 +22,14 @@ A specification says **what** the project must do and **why**: who it is for, wh
 
 ## 1. Read before you ask
 
-1. Find the project with `list_projects`. If several could be meant, ask once. Read `get_project_state`.
+1. Resolve the project and workspace as in `legevio`. Read `get_project_state` without filters for working rules once per project each session. Read it again if `stateUpdatedAt` differs from the full page’s `updatedAt`.
 2. Read `get_project_memory` with `includeContent: false`, then in full the Overview document and every record that states a goal, an audience or a scope. What is written there is not asked again.
 3. Find the specification task: `list_tasks` with `tag: "project-spec"`.
    - **None:** create it with `create_task`: "Write the specification", tagged `project-spec`, assigned to the AI role from `list_team` you work as. If you cannot tell which one that is, take the project's lead AI role. With no AI role in the project, leave the task unassigned in the Backlog.
-   - **One still open or in review:** work on that one. A hand-in on it shows as the newer version.
+   - **One still open or in review:** check `get_task` with `format: "resume"`. Follow an explicit revision task. Leave a pending hand-in for review.
    - **An accepted earlier specification:** you are revising it. Read it in full, ask what changed, and create a new task "Revise the specification" with the same tag.
-4. Move the task to In progress with `update_task`, under its role. If the project has no AI role yet, leave the task where it is.
-5. Read the task with `get_task`. Its pack holds the project documents and accepted records the specification rests on. Keep the `revision` and `contextReceiptId` of this read for the hand-in.
+4. Read the chosen task with `get_task` without `format`. Use the project documents and accepted records from its pack. Keep its `contextReceiptId`.
+5. If starting under an AI role, move the task to In progress with `update_task` using the read's revision. Keep the returned revision for hand-in.
 
 ## 2. Use what already exists
 
@@ -80,7 +80,7 @@ Do not hand in a specification that fails this check.
 
 ## 6. Hand in
 
-`submit_result` on the specification task, with the `revision` and `contextReceiptId` of the `get_task` read in step 1 (`null` when that read carried `contextReceiptUnavailable` or had no pack). Legevio then flags the specification if the documents or records it rests on change later. If the task changed since that read, read it again with `includeContextPack: false` for its revision and keep the receipt. The result is the specification, filed under `overview`, with no collection. If you read a repository, give the commit and the branch as evidence.
+Use `submit_result` as in `legevio` step 4, keeping the full task read's receipt and the revision after your own move. File the specification under `overview`, with no collection. If you read a repository, give the commit and the branch as evidence.
 
 Create no work tasks here. A plan made from a specification nobody accepted is thrown away when the person changes one line of it.
 
@@ -93,4 +93,4 @@ In a few lines:
 - **Accept result**, then **Add to Project Memory**: tasks are planned from what is in Project Memory. If `submit_result` said the project's acceptance rule accepted it, say that it is already in Project Memory and can be undone from the Inbox;
 - what comes next once it is there: "plan the first tasks from the specification" (the `plan` skill gives each task its "Done when"), and in a project with code, the `improve-project` skill compares the code with it.
 
-Update the state page with `update_project_state`: the specification was handed in, and what waits for the owner.
+Only add new questions for the owner that the board and Inbox do not show. Follow the full-page merge in `legevio` step 5.

@@ -26,9 +26,9 @@ You read the code here, on the person's computer. Legevio never reads the reposi
 
 ## 1. Before you start
 
-1. Find the project with `list_projects`. If several could be meant, ask once. Read `get_project_state`.
+1. Resolve the project and workspace as in `legevio`. Read `get_project_state` without filters for working rules once per project each session. Read it again if `stateUpdatedAt` differs from the full page’s `updatedAt`.
 2. Find the map task: `list_tasks` with `tag: "project-map"`. A project created as "We already have a project" has one, "Map the existing project". If there is none, create it with `create_task`, tagged `project-map`, assigned to the AI role from `list_team` closest to an engineering lead.
-3. **Resuming?** List its subtasks. A subtask in `review`, `approved`, `done` or `blocked` is handed in; skip that document. A subtask still in `backlog`, `ready_for_ai` or `in_progress` has no result yet: a run stopped between creating it and handing in. Hand that document in on it (section 6, step 2) instead of creating another. If the documents are already accepted, stop and say so: changing accepted Project Memory is a new task.
+3. **Resuming?** List subtasks. Check unfinished ones with `get_task` and `format: "resume"`. A draft may have landed without moving its task. Skip handed-in or blocked documents. Follow an explicit revision task. Read the selected subtask in full before continuing. Changing accepted Project Memory is a new task.
 4. Confirm the repository folders (`$ARGUMENTS`, or the current one), the branch and the commit you map. If the state page names another copy or branch as the current one, or this branch is far behind the newest branch, say so and ask which to map. A map of stale code misleads every task that receives it.
 5. Count before you read: tracked files and lines by language, top folders by size. Tell the person, in a few lines:
    - how many modules you expect and how many documents that makes;
@@ -36,7 +36,7 @@ You read the code here, on the person's computer. Legevio never reads the reposi
    - what you will leave unmapped on this pass.
 
    Ask once whether to go ahead. Do not ask again.
-6. Move the map task to In progress with `update_task`, under its role. If the project has no AI role yet, leave the task where it is.
+6. Read the map task with `get_task` without `format`. If starting under an AI role, move it to In progress with `update_task` using the read's revision.
 
 ## 2. Census, without reading files
 
@@ -103,7 +103,7 @@ Use a collection only when `list_projects` shows one with that name. Without it,
 Legevio shows several results on one task as versions of one result. So each document gets its own subtask:
 
 1. `create_task` with the map task as `parentTaskId`, the tag `project-map`, the map task's role when it has one, and a stable `idempotencyKey` such as `map-<document>`. Title it as the document.
-2. `submit_result` on that subtask straight away, using the `revision` the create returned and `contextReceiptId: null`. A new task needs no status change first. Include:
+2. For a newly created subtask, call `submit_result` straight away with the creation revision and `contextReceiptId: null`. For a resumed subtask, use that task's own full read and revision as in `legevio` step 4. Include the following:
    - the document as the result;
    - its project document and, for the three above, its collection;
    - the commit and branch you mapped as evidence.
@@ -114,7 +114,7 @@ Hand in the map task itself last. Its result is a one-page **Overview**, filed u
 
 ## 7. Questions and suggestions
 
-- **Open questions go to the state page, not the Inbox.** With `update_project_state`, add the questions only a person can answer under what waits for the owner, as one short list. Add up to ten of the top rules under Working rules. Merge with what is there. The page holds at most 5,000 characters; never cut what others wrote to make room. If it is full, list the questions at the end of "Risks and gaps" and tell the person.
+- **Open questions.** Add only new questions for the owner and up to ten new Working rules. Follow the full-page merge in `legevio` step 5. If the page is full, list the questions at the end of "Risks and gaps" and tell the person.
 - **Improvements are their own step.** Open "Risks and gaps" with at most five suggested fixes, the ones that would most reduce breakage, and create no tasks for them. Once the map is accepted, the `improve-project` skill turns it into a ranked plan, tasks on the board and the roles the code needs.
 
 ## 8. Tell the person

@@ -8,7 +8,7 @@ argument-hint: "[the goal to plan]"
 
 ## 1. Read before you plan
 
-- `get_project_state`: the current plan, what is next, and the working rules.
+- Resolve the project and workspace as in `legevio`. Read `get_project_state` without filters for working rules once per project each session. Read it again if `stateUpdatedAt` differs from the full page’s `updatedAt`.
 - `get_project_memory` with `includeContent: false`: the accepted decisions the plan must respect. Read in full only the records you rely on.
 - An accepted specification, if the project has one (a record titled "Specification: …" or the same in the project's language, filed under Overview and written with the `spec` skill): read it in full and plan from it. A specification that is handed in and not accepted yet is not a basis: say so, and ask the person to review it first.
 - `list_tasks`, filtered by status or with `q`, so you do not duplicate existing tasks.
@@ -46,4 +46,4 @@ When no role fits the work, propose one with `propose_role`, or a set of seats w
 
 ## 5. Record the plan
 
-Update the **Next** section of the state page with `update_project_state`, then tell the person what is on the board and what waits for them.
+Tell the person what is on the board and what waits for them. If the plan changes **Next** beyond what the board shows, follow the full-page merge in `legevio` step 5.

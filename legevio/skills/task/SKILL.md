@@ -10,19 +10,21 @@ Follow the working loop in the `legevio` skill. This skill adds the details for 
 
 ## 1. Pick the task
 
-- **A number was given** (`$ARGUMENTS` or the person's words): `get_task` with that number. If there are several projects, add `projectId`.
-- **No number:** `list_tasks` with `status: ["ready_for_ai"]`, `fields: ["number", "title", "priority", "assigneeType"]` and a small `limit`. Name the one you will take and why (highest priority, then lowest number), then read it.
-- **Not yours to take:** the task is in review, approved or done, or it is assigned to a person. Say so and stop.
+- Read `get_project_state` without filters for working rules once per project each session. Read it again if `stateUpdatedAt` differs from the full page’s `updatedAt`. In a work read, check `continuation.stateUpdatedAt`. Treat `workingNotes` as a preview.
+- With no number, filter `list_tasks` by your confirmed `assigneeId`, `status: "ready_for_ai"` and a small `limit`. Prefer higher priority, then lower number.
+- If the work the person asks for has no task, search first (`list_tasks` with `q`). If there is none and your connection has `tasks.manage`, create it with `create_task` before you read or change the project's files or run its commands: `status: "in_progress"`, `assigneeType: "ai"` and the AI role you work as from `list_team` as `assigneeId`. With no AI role in the project, leave it unassigned in the Backlog. Never create the task at hand-in.
+- For an assigned task, call `get_task` with `format: "work"`, the number, `projectId` and `workspaceId`. Read the `continuation` section. Use `format: "resume"` only when deciding between tasks. Follow the latest `followUp` if present, then check its own assignment and current work read. Never start another copy of work under review, completed or held by someone else.
+- Honor `nextAction`. If `incompleteHistory` lists `submissions`, verify the latest result and correction in the task before starting. Resolve `check_files` or `check_assignment` before starting. For `wait_for_computer` or `check_delivery`, leave the task to its existing pickup. If you are answering that original automatic message, verify the exact project, task, role and Ready for AI status in the full read before proceeding. A device reply alone never proves work began.
 
 ## 2. Understand it before you start
 
-- Read the state page with `get_project_state`. Its working rules apply to this task.
+- Keep the selected task's full work read. Only a preview or a different task needs a fresh work read. Check current instructions, reviewer feedback and permitted source files. Verify local originals by file id and hash. If inputs changed, reconcile them before proceeding.
 - From the brief, write down in two or three lines what "done" means. If the brief leaves something that changes the result open, ask the person one short question. Do not invent requirements.
-- When you start, move the task to In progress with `update_task`, so the board and the week show it. Use the `revision` you read.
+- If starting, move the task to In progress with `update_task`, passing the `revision` you read as `expectedRevision`. Save the new `revision` returned by `update_task`. Skip this move when resuming your own work already in progress. On conflict, reread and check assignment, status and inputs before continuing.
 
 ## 3. Do the work
 
-- Use the context pack first. When the work depends on accepted records listed only in `contextPack.memoryIndex`, fetch them with `get_project_memory` and `ids`.
+- Use the context pack first. Look up `acceptedResult.memoryItemId` and relevant `acceptedMemoryIds` there. For records listed only in `contextPack.memoryIndex`, use `get_project_memory` with `ids` and the same project and workspace. Current accepted text may differ from the hand-in. Never guess a missing link by title.
 - Accepted Project Memory wins over drafts and over what you remember. If the brief contradicts accepted Project Memory, say so in the result. Do not silently pick one.
 - In code work, keep the evidence as you go: commits, branch, the tests you ran and how they went, the pull request.
 
@@ -31,20 +33,20 @@ Follow the working loop in the `legevio` skill. This skill adds the details for 
 Call `submit_result` once. Include:
 
 - the `taskId`;
-- the `revision` and `contextReceiptId` of the `get_task` read you worked from (`null` when it carried `contextReceiptUnavailable` or had no pack);
+- `expectedRevision` from your successful move to In progress (use the `get_task` revision if you made no change). Keep the `contextReceiptId` of the original `get_task` read you worked from (`null` when it carried `contextReceiptUnavailable` or had no pack);
 - a stable `idempotencyKey`, such as `task-<number>-v1`;
 - the result: what you did, how you checked it, and what is left open;
 - links to the accepted records you built on, as `[Title](record-id)`, and only records you read;
 - the evidence you actually produced;
 - the project document it belongs in (`overview`, `context`, `decisions`, `notes` or `legal`) and, when one fits, a collection from `list_projects`.
 
-If the response says the task stayed where it was (for example because its revision moved), the draft still landed. Do not hand it in again. Tell the person.
+If the response says the task stayed where it was, the draft still landed. Report its actual status. Do not hand it in again or force the task to Review over someone else's changes.
 
 ## 5. Close out
 
-- Update the state page with `update_project_state`: where things stand now, what is next, and what waits for the owner. Do not list finished work there.
-- Tell the person in two or three lines: what you handed in, that it now waits for their review in **Inbox → Drafts**, and anything open.
+- Follow the `legevio` working notes rule only for a new decision, blocker or next step that the board does not already show.
+- Tell the person what you handed in, its actual review status and anything open.
 
 ## If you cannot finish
 
-Do not hand in a result that only looks finished. Move the task to `blocked` with `update_task`, write the reason on the state page, and tell the person exactly what is missing.
+Do not hand in an incomplete result as finished. Move your task to `blocked` with `update_task` and tell the person exactly what is missing. Add a working note only if the reason is missing elsewhere.

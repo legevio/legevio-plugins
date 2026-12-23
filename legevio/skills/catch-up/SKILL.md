@@ -9,14 +9,17 @@ Read, then report briefly. Change nothing unless the person asks.
 
 ## Read
 
-- `get_project_state`: where the project stands and its next steps.
-- `list_tasks` with the statuses that need attention:
+- Use `list_projects` with `compact: true` and `q` if needed. Resolve the project and workspace before reading.
+- Read `get_project_state` without filters for working rules once per project each session. Read it again if `stateUpdatedAt` differs from the full page’s `updatedAt`.
+- For a task overview, use `get_project_state` with `compact: true`. If you know the previous visit time, add `updatedSince` in ISO 8601 with a time zone. The summary shows one task per active status and up to four recent changes.
+- For all next steps, owner questions, risks and working rules without the rest of the page, use `prioritiesOnly: true` instead. If a needed section is missing or renamed, read the full page.
+- For more than the sample use `list_tasks` with the relevant statuses:
   - `review`: waiting for the person's decision in **Inbox → Drafts**;
   - `blocked`;
   - `in_progress`.
 
   Use `fields: ["number", "title", "status", "assigneeType", "updatedAt"]` and a limit.
-- `list_activity` for recent events and what people decided about hand-ins. Pass `since` with the cursor from an earlier read to get only what is new.
+- Use `list_activity` for review decisions. Its `since` takes an earlier activity cursor. For an individual task use `get_task` with `format: "resume"`, keeping assignment, device delivery, submission and acceptance separate.
 - `get_week` when they ask about the plan or the time spent, in the person's time zone if you know it.
 
 ## Report

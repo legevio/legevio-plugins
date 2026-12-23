@@ -29,11 +29,11 @@ You read the code here, on the person's computer, and compare it with what the t
 
 ## 1. Before you start
 
-1. Find the project with `list_projects`. If several could be meant, ask once. Read `get_project_state`.
+1. Resolve the project and workspace as in `legevio`. Read `get_project_state` without filters for working rules once per project each session. Read it again if `stateUpdatedAt` differs from the full page’s `updatedAt`.
 2. Read the map with `get_project_memory`: the rules, build and test, architecture, the module cards and "Risks and gaps". **No accepted map:** stop and say so. The plan rests on the map; offer the `map-project` skill first. If the person wants a plan anyway, do the census and the module cut from `map-project` (its steps 2 and 3), and open the plan with "No accepted map: this plan rests on a first look."
 3. Find the plan task: `list_tasks` with `tag: "improvement-plan"`.
    - **None:** create it with `create_task`: "Plan improvements", tagged `improvement-plan`, assigned to the AI role from `list_team` closest to an engineering lead. With no AI role in the project, leave it unassigned in the Backlog.
-   - **One still open or in review:** work on that one. A hand-in on it shows as the newer version.
+   - **One still open or in review:** check `get_task` with `format: "resume"`. Follow an explicit revision task. Leave a pending hand-in for review.
    - **An accepted earlier plan:** create a new plan task. Read the earlier plan and `list_tasks` with `tag: "improvement"` first. Do not repeat an item that still has an open task, and say what was done since.
 4. Confirm the repository folders (`$ARGUMENTS`, or the current one), the branch and the commit. If the map was made from a much older commit, or the state page names another copy as the current one, say so: the first improvement is then a fresh map.
 5. Tell the person, in a few lines:
@@ -42,7 +42,7 @@ You read the code here, on the person's computer, and compare it with what the t
    - that you will put at most 7 improvements on the board as Backlog tasks, and that nothing starts on its own.
 
    Ask once: go ahead, which of those commands you may run, and tasks or the plan only. Do not ask again.
-6. Move the plan task to In progress with `update_task`, under its role. If the project has no AI role yet, leave the task where it is.
+6. Read the chosen plan task with `get_task` without `format`. Check its pack against the accepted map. If starting under an AI role, move it to In progress with `update_task` using the read's revision.
 
 ## 2. What to check
 
@@ -115,7 +115,7 @@ The tasks come first, so the plan can name them.
 
    If `create_task` answers that the key was already used, the improvement has a task. Name that task in the plan; do not create another.
 2. **The roles.** `propose_role` for each role you suggest. A team project refuses proposals: the roles then stay in the plan, and the person adds them on the Team page.
-3. **The plan.** `submit_result` on the plan task, with its latest `revision` (from the create, from your `update_task`, or from a `get_task` read with `includeContextPack: false`) and `contextReceiptId: null`: you worked from the map you read in step 1, not from this task's pack. The result is the plan, filed under `notes`, with no collection. Give the commit and the branch you read as evidence.
+3. **The plan.** Use `submit_result` as in `legevio` step 4, keeping the full task read's receipt and the revision after your own move. File the plan under `notes`, with no collection. Give the commit and the branch you read as evidence.
 
 ## 7. Tell the person
 
@@ -127,4 +127,4 @@ In a few lines:
 - any weakness you kept out of Legevio, here in full;
 - **Accept result** on the plan closes the planning task. The plan does not have to go to Project Memory: each task carries its own evidence.
 
-Update the state page with `update_project_state`: the plan was handed in, and what waits for the owner.
+Only add new questions for the owner that the board and Inbox do not show. Follow the full-page merge in `legevio` step 5.
